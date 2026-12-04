@@ -116,6 +116,10 @@ env_list = [
   "test",
   "typing",
 ]
+[tool.tox.env.run]
+description = "run the tap with request caching enabled"
+dependency_groups = []
+commands = [ [ "tap-jotform", "--config", "requests_cache.config.json", "--config", "ENV" ] ]
 [tool.tox.env.test]
 description = "run tests on Python {py_dot_ver}"
 [tool.tox.env.typing]
@@ -131,7 +135,3 @@ runner = "uv-venv-lock-runner"
 dependency_groups = [ "ci", "testing" ]
 pass_env = [ "TAP_JOTFORM_*" ]
 commands = [ [ "pytest", { replace = "posargs", default = [ "tests" ], extend = true } ] ]
-[tool.tox.env.run]
-description = "run the tap with request caching enabled"
-dependency_groups = []
-commands = [ [ "tap-jotform", "--config", "requests_cache.config.json", "--config", "ENV" ] ]
