@@ -23,10 +23,9 @@ classifiers = [
 ]
 dynamic = [ "version" ]
 dependencies = [
-  "colorama~=0.4.6",
+  "requests>=2.34,<3",
   "requests-cache~=1.3.2",
   "singer-sdk~=0.55.0a4",
-  "structlog~=26.1.0",
 ]
 [[project.maintainers]]
 name = "Edgar Ramírez-Mondragón"
@@ -43,6 +42,7 @@ tap-jotform = "tap_jotform.tap:TapJotform.cli"
 
 [dependency-groups]
 dev = [
+  "deptry>=0.25",
   { include-group = "testing" },
   { include-group = "typing" },
 ]
@@ -113,9 +113,14 @@ testpaths = [ "tests" ]
 [tool.tox]
 requires = [ "tox>=4.55", "tox-uv>=1.35" ]
 env_list = [
+  "dependencies",
   "test",
   "typing",
 ]
+[tool.tox.env.dependencies]
+description = "check for unused, missing and transitive dependencies"
+dependency_groups = [ "dev" ]
+commands = [ [ "deptry", "src" ] ]
 [tool.tox.env.run]
 description = "run the tap with request caching enabled"
 dependency_groups = []

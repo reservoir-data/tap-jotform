@@ -149,6 +149,14 @@ jobs:
         --with "tox${TOX_VERSION}"
         tox -e typing
 
+    - name: Run dependency checks
+      run: >
+        uvx
+        --managed-python
+        --with "tox-uv${TOX_UV_VERSION}"
+        --with "tox${TOX_VERSION}"
+        tox -e dependencies
+
   ci:
     name: CI required checks
     if: always()
