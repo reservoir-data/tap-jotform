@@ -76,9 +76,6 @@ ignore = [
   "ISC001",
   "PD",
 ]
-per-file-ignores."noxfile.py" = [
-  "ANN",
-]
 per-file-ignores."tests/*" = [
   "ANN",
 ]
@@ -112,3 +109,29 @@ log_level = "INFO"
 minversion = "9"
 strict = true
 testpaths = [ "tests" ]
+
+[tool.tox]
+requires = [ "tox>=4.55", "tox-uv>=1.35" ]
+env_list = [
+  "test",
+  "typing",
+]
+[tool.tox.env.run]
+description = "run the tap with request caching enabled"
+dependency_groups = []
+commands = [ [ "tap-jotform", "--config", "requests_cache.config.json", "--config", "ENV" ] ]
+[tool.tox.env.test]
+description = "run tests on Python {py_dot_ver}"
+[tool.tox.env.typing]
+description = "type checks"
+dependency_groups = [ "testing", "typing" ]
+commands = [
+  [ "mypy", "tap_jotform", "tests" ],
+  [ "ty", "check", "tap_jotform", "tests" ],
+]
+labels = [ "check" ]
+[tool.tox.env_run_base]
+runner = "uv-venv-lock-runner"
+dependency_groups = [ "ci", "testing" ]
+pass_env = [ "TAP_JOTFORM_*" ]
+commands = [ [ "pytest", { replace = "posargs", default = [ "tests" ], extend = true } ] ]
