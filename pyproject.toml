@@ -126,8 +126,8 @@ description = "run tests on Python {py_dot_ver}"
 description = "type checks"
 dependency_groups = [ "testing", "typing" ]
 commands = [
-  [ "mypy", "tap_jotform", "tests" ],
-  [ "ty", "check", "tap_jotform", "tests" ],
+  [ "mypy", "src", "tests" ],
+  [ "ty", "check", "src", "tests" ],
 ]
 labels = [ "check" ]
 [tool.tox.env_run_base]

@@ -9,7 +9,7 @@
             "type": "python",
             "request": "launch",
             "cwd": "${workspaceFolder}",
-            "program": "tap_jotform",
+            "program": "src/tap_jotform",
             "args": [
                 // "--config",
                 // ".secrets/config.json",
