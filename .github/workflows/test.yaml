@@ -22,7 +22,7 @@ env:
   # renovate: datasource=pypi depName=tox-uv
   TOX_UV_VERSION: ~=1.37.6
   # renovate: datasource=pypi depName=uv
-  UV_VERSION: 0.12.7
+  UV_VERSION: 0.13.10
 
 jobs:
   files-changed:
