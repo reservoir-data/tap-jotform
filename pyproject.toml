@@ -54,8 +54,8 @@ testing = [
   "singer-sdk[testing]",
 ]
 typing = [
-  "mypy>=2",
-  "ty>=0.0.38",
+  "mypy>=2.5",
+  "ty>=1.5",
 ]
 
 [tool.hatch]
@@ -63,7 +63,7 @@ typing = [
 source = "vcs"
 
 [tool.ruff]
-required-version = ">=0.15"
+required-version = ">=0.17.8"
 line-length = 88
 [tool.ruff.lint]
 select = [
